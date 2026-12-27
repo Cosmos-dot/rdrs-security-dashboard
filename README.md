@@ -40,3 +40,5 @@ requirements.txt             Dependencies
 - Detects and warns only. It does not block or isolate anything.
 - Compressed files such as ZIP and JPG can be flagged by mistake.
 - Entropy is not checked for renamed files.
+- <img width="1917" height="1025" alt="image" src="https://github.com/user-attachments/assets/a55ff7db-954f-413f-b910-99541ff67842" />
+
