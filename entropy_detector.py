@@ -2,6 +2,9 @@
 import math
 from collections import Counter
 
+# Files at or above this entropy are flagged as suspicious
+ENTROPY_THRESHOLD = 7.0
+
 
 def calculate_entropy(data):
     if not data:

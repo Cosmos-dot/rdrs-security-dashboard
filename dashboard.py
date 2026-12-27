@@ -4,6 +4,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from entropy_detector import ENTROPY_THRESHOLD
+
 # Dashboard configuration
 st.set_page_config(
     page_title="RDRS Security Dashboard",
@@ -145,7 +147,6 @@ hr {
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "app" / "database" / "rdrs.db"
-ENTROPY_THRESHOLD = 7.0
 
 
 @st.cache_data(ttl=3)

@@ -1,9 +1,10 @@
 
+import os
 import time
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
-from entropy_detector import calculate_file_entropy
-from app.database.db_manager import log_event
+from entropy_detector import calculate_file_entropy, ENTROPY_THRESHOLD
+from app.database.db_manager import create_table, log_event
 
 class RDRSFileHandler(FileSystemEventHandler):
     def __init__(self):
@@ -20,7 +21,7 @@ class RDRSFileHandler(FileSystemEventHandler):
             print("File Entropy:", round(entropy, 2))
             log_event(event.src_path, "CREATED", entropy)
 
-            if entropy >= 7.0:
+            if entropy >= ENTROPY_THRESHOLD:
                 print("WARNING: SUSPICIOUS FILE DETECTED!")
 
     def on_modified(self, event):
@@ -43,7 +44,7 @@ class RDRSFileHandler(FileSystemEventHandler):
 
             log_event(event.src_path, "MODIFIED", entropy)
 
-            if entropy > 7.0:
+            if entropy >= ENTROPY_THRESHOLD:
                 print("WARNING: SUSPICIOUS FILE DETECTED!")
             
     def on_deleted(self, event):
@@ -60,6 +61,8 @@ class RDRSFileHandler(FileSystemEventHandler):
 
 def start_monitor():
     folder_to_watch = "data"
+    os.makedirs(folder_to_watch, exist_ok=True)
+    create_table()
 
     event_handler = RDRSFileHandler()
     observer = Observer()

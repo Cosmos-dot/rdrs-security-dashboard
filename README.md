@@ -1,20 +1,42 @@
-# 🛡️ RDRS — Ransomware Detection and Response System Dashboard
+# RDRS: Ransomware Detection and Response System
 
-A real-time Streamlit security monitoring dashboard for **RDRS**, built to visualize file-monitoring events, entropy analysis, and suspicious encryption activity stored in SQLite.
+A prototype that watches a folder for file changes, calculates file entropy to flag possible encryption, saves events to SQLite and shows them in a Streamlit dashboard.
 
 ## Features
-- **Live SQLite Ingestion:** Reads `file_events` from `app/database/rdrs.db` with `@st.cache_data` caching and `@st.fragment(run_every="5s")` auto-refresh.
-- **KPI & Triage Cards:** Tracks total events, monitored files, suspicious high-entropy events (`>= 7.0`), and created files.
-- **Interactive Filtering & Charts:** Filter by event type or entropy threshold, inspect Plotly activity charts, review suspicious files, and export filtered CSV reports.
-- **Cyber-Green SOC Theme:** Custom dark emerald styling with monospace typography (`JetBrains Mono`).
+- Logs created, modified, deleted and renamed files.
+- Flags created or modified files with entropy of 7.0 or higher.
+- Dashboard with filters, charts, automatic refresh and CSV export.
 
-## Project Structure
+## How to run
+1. Install the requirements:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Start the monitor. It creates a `data` folder and watches it:
+   ```bash
+   python main.py
+   ```
+3. In a second terminal, start the dashboard:
+   ```bash
+   streamlit run dashboard.py
+   ```
+4. Add or edit a file inside `data` and watch the event appear.
+
+Optional: `python seed_events.py` adds made-up sample events. Each run adds them again.
+
+## Project structure
 ```text
-internship/
-├── app/
-│   └── database/
-│       └── rdrs.db          # SQLite database (file_events table)
-├── dashboard.py             # Main Streamlit application
-├── requirements.txt         # Python dependencies
-├── .gitignore
-└── README.md
+app/database/db_manager.py   Database functions
+app/database/rdrs.db         SQLite database
+main.py                      Starts the monitor
+file_monitor.py              Watches the folder
+entropy_detector.py          Entropy calculation and threshold
+dashboard.py                 Streamlit dashboard
+seed_events.py               Sample data
+requirements.txt             Dependencies
+```
+
+## Limitations
+- Detects and warns only. It does not block or isolate anything.
+- Compressed files such as ZIP and JPG can be flagged by mistake.
+- Entropy is not checked for renamed files.
